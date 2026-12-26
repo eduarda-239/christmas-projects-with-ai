@@ -1,0 +1,124 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #0b1a3a;
+  font-family: "Nunito", "Trebuchet MS", Arial, sans-serif;
+  font-weight: 800;
+  color: #fff6e5;
+  user-select: none;
+}
+
+#jogo { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.tela {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(11, 26, 58, 0.55), rgba(6, 14, 32, 0.9));
+}
+.escondida { display: none; }
+
+/* Título */
+.logo {
+  font-family: "Bagel Fat One", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  font-size: clamp(44px, 13vw, 76px);
+  line-height: 0.95;
+  color: #f2c14e;
+  text-shadow: 0 4px 0 #c4232f, 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.logo small {
+  display: block;
+  font-size: 0.55em;
+  color: #fff6e5;
+  text-shadow: 0 3px 0 #1f6b45;
+}
+
+/* Cartões PEGUE / EVITE */
+.regras { display: flex; gap: 14px; }
+.regra {
+  position: relative;
+  width: clamp(138px, 40vw, 180px);
+  padding: 26px 10px 14px;
+  border-radius: 24px;
+  border: 4px solid;
+  background: rgba(255, 246, 229, 0.08);
+}
+.regra.bom { border-color: #2fb36a; }
+.regra.mau { border-color: #e0383f; }
+.regra b { display: block; margin-top: 8px; font-size: 22px; letter-spacing: 1px; }
+.bom b { color: #6ff0a4; }
+.mau b { color: #ff8a8f; }
+.selo { position: absolute; top: -16px; left: 50%; width: 34px; height: 34px; transform: translateX(-50%); }
+.icones { display: flex; justify-content: center; gap: 4px; }
+
+canvas[data-i] { width: 64px; height: 64px; }
+
+/* Dica de arrastar */
+.arraste { display: flex; align-items: center; gap: 4px; }
+.arraste svg { width: 30px; height: 30px; opacity: 0.9; }
+canvas.mover { width: 110px; height: 88px; animation: vai 1.6s ease-in-out infinite alternate; }
+@keyframes vai { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+
+.resultado { display: flex; align-items: center; gap: 8px; }
+.resultado canvas { width: 80px; height: 80px; }
+#placar { font-family: "Bagel Fat One", sans-serif; font-weight: 400; font-size: clamp(64px, 20vw, 110px); color: #fff6e5; }
+#recorde { font-size: 22px; color: #f2c14e; }
+
+button {
+  font: inherit;
+  font-size: 28px;
+  padding: 16px 52px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2c14e;
+  color: #1a0d0d;
+  box-shadow: 0 6px 0 #b98a1d;
+  cursor: pointer;
+  animation: pulsar 1.4s ease-in-out infinite;
+}
+button:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98a1d; animation: none; }
+@keyframes pulsar { 50% { transform: scale(1.06); } }
+
+/* Botão secundário e botão de início durante o jogo */
+button.sec {
+  font-size: 18px;
+  padding: 12px 30px;
+  background: transparent;
+  color: #fff6e5;
+  border: 3px solid #fff6e5;
+  box-shadow: none;
+  animation: none;
+  margin-top: 0;
+}
+button.sec:active { transform: translateY(2px); }
+
+.casa {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 246, 229, 0.18);
+  border: 2px solid rgba(255, 246, 229, 0.5);
+  box-shadow: none;
+  animation: none;
+}
+.casa svg { width: 26px; height: 26px; }
+.casa:active { transform: translateX(-50%) scale(0.92); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  canvas.mover, button { animation: none; }
+}

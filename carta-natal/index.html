@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta pro Papai Noel</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- TELA 1: formulário -->
+    <section id="form">
+      <h1>Carta pro<br>Papai Noel</h1>
+      <p class="sub">Preencha e a carta se escreve sozinha.</p>
+
+      <form id="form-carta">
+        <label>Seu nome
+          <input id="nome" required maxlength="30" autocomplete="off" placeholder="Ex.: Ana">
+        </label>
+        <div class="dupla">
+          <label>Idade
+            <input id="idade" type="number" min="1" max="120" inputmode="numeric" placeholder="8">
+          </label>
+          <label>Cidade
+            <input id="cidade" maxlength="30" autocomplete="off" placeholder="Brasília">
+          </label>
+        </div>
+
+        <label>O que você quer ganhar?
+          <input class="item" maxlength="40" autocomplete="off" placeholder="Presente 1">
+          <input class="item" maxlength="40" autocomplete="off" placeholder="Presente 2">
+          <input class="item" maxlength="40" autocomplete="off" placeholder="Presente 3">
+        </label>
+
+        <label>Como foi seu ano?
+          <select id="comportamento">
+            <option value="bem">Me comportei muito bem</option>
+            <option value="quase">Quase sempre bem</option>
+            <option value="escorreguei">Escorreguei uma ou outra vez</option>
+          </select>
+        </label>
+
+        <label>Promessa pro ano que vem: eu vou...
+          <input id="promessa" maxlength="60" autocomplete="off" placeholder="ajudar mais em casa">
+        </label>
+
+        <button type="submit" class="principal">Escrever a carta</button>
+      </form>
+    </section>
+
+    <!-- TELA 2: a carta pronta -->
+    <section id="carta" class="escondida">
+      <div class="papel" id="papel">
+        <div id="texto"></div>
+        <svg class="selo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#c4232f"/><circle cx="32" cy="32" r="24" fill="none" stroke="#e9585f" stroke-width="2"/><path d="M32 14l5.2 11.5 12.5 1.3-9.4 8.4 2.7 12.3L32 41l-11 6.5 2.7-12.3-9.4-8.4 12.5-1.3z" fill="#f2c14e"/></svg>
+      </div>
+      <div class="acoes">
+        <button id="enviar" class="principal">Enviar pro Papai Noel</button>
+        <button id="imprimir" class="sec">Imprimir ou salvar PDF</button>
+        <button id="editar" class="sec">Editar a carta</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: enviada -->
+    <section id="enviada" class="escondida">
+      <svg class="envelope" viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="10" width="112" height="76" rx="8" fill="#fff6e5"/><path d="M4 18l56 38 56-38" fill="none" stroke="#c4232f" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="56" r="11" fill="#c4232f"/></svg>
+      <h1>Carta a caminho<br>do Polo Norte!</h1>
+      <p class="sub">As renas já saíram com ela.</p>
+      <button id="outra" class="principal">Escrever outra carta</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

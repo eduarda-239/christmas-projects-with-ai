@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Pega-Presentes de Natal</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="jogo"></canvas>
+
+  <div class="tela" id="inicio">
+    <h1 class="logo"><small>PEGA</small>PRESENTES</h1>
+
+    <div class="regras">
+      <div class="regra bom">
+        <svg class="selo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2fb36a"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="icones"><canvas data-i="presente"></canvas><canvas data-i="estrela"></canvas></div>
+        <b>PEGUE</b>
+      </div>
+      <div class="regra mau">
+        <svg class="selo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e0383f"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="icones"><canvas data-i="carvao"></canvas><canvas data-i="brocolis"></canvas></div>
+        <b>EVITE</b>
+      </div>
+    </div>
+
+    <div class="arraste" aria-label="Arraste o dedo para mover o saco">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <canvas class="mover" data-i="saco"></canvas>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <button id="comecar">JOGAR</button>
+  </div>
+
+  <div class="tela escondida" id="fim">
+    <h1 class="logo"><small>FIM</small>DE JOGO</h1>
+    <div class="resultado">
+      <canvas data-i="presente"></canvas>
+      <span id="placar">0</span>
+    </div>
+    <p id="recorde"></p>
+    <button id="denovo">JOGAR DE NOVO</button>
+    <button id="menu" class="sec">VOLTAR AO INÍCIO</button>
+  </div>
+
+  <button id="casa" class="casa escondida" aria-label="Voltar ao início">
+    <svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v9h4.5v-5.5h3V19H18v-9" fill="none" stroke="#fff6e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
